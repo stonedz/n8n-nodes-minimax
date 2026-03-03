@@ -1,0 +1,44 @@
+{
+	"name": "n8n-nodes-minimax",
+	"version": "0.1.0",
+	"description": "n8n community node for MiniMax AI chat models",
+	"keywords": [
+		"minimax",
+		"n8n-community-node-package",
+		"n8n-nodes-minimax",
+		"n8n-nodes",
+		"n8n",
+		"n8n.io",
+		"n8n.io-nodes"
+	],
+	"license": "MIT",
+	"main": "index.js",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json && gulp build:icons",
+		"dev": "tsc -p tsconfig.json --watch",
+		"lint": "eslint . --ext .ts,.json",
+		"prepublishOnly": "npm run build"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/MinimaxApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Minimax/Minimax.node.js"
+		]
+	},
+	"devDependencies": {
+		"@typescript-eslint/parser": "~5.45",
+		"eslint-plugin-n8n-nodes-base": "^1.11.0",
+		"gulp": "^4.0.2",
+		"n8n-workflow": "*",
+		"typescript": "~5.4"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
