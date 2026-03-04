@@ -1,0 +1,13 @@
+credentials/
+nodes/
+.eslintrc.js
+.eslintrc.prepublish.js
+gulpfile.js
+tsconfig.json
+tslint.json
+.github/
+.vscode/
+*.ts
+!dist/**
+.tsbuildinfo
+*.js.map

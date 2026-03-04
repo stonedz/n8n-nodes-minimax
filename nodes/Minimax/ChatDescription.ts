@@ -1,5 +1,9 @@
-import type { INodeExecutionData, INodeProperties } from 'n8n-workflow';
-import { addGroupId, sendErrorPostReceive } from './GenericFunctions';
+import type { INodeProperties } from 'n8n-workflow';
+import {
+	configureRequest,
+	sendErrorPostReceive,
+	simplifyOutputPostReceive,
+} from './GenericFunctions';
 
 export const chatOperations: INodeProperties[] = [
 	{
@@ -24,7 +28,7 @@ export const chatOperations: INodeProperties[] = [
 						url: '/v1/text/chatcompletion_v2',
 					},
 					send: {
-						preSend: [addGroupId],
+						preSend: [configureRequest],
 					},
 					output: { postReceive: [sendErrorPostReceive] },
 				},
@@ -51,6 +55,7 @@ const completeOperations: INodeProperties[] = [
 			{ name: 'MiniMax-M2.1', value: 'MiniMax-M2.1' },
 			{ name: 'MiniMax-M2.1 Highspeed', value: 'MiniMax-M2.1-highspeed' },
 			{ name: 'MiniMax-M2', value: 'MiniMax-M2' },
+			{ name: 'M2-her (Roleplay)', value: 'M2-her' },
 		],
 		routing: {
 			send: {
@@ -95,6 +100,7 @@ const completeOperations: INodeProperties[] = [
 						displayName: 'Content',
 						name: 'content',
 						type: 'string',
+						typeOptions: { rows: 4 },
 						default: '',
 					},
 				],
@@ -123,36 +129,7 @@ const sharedOperations: INodeProperties[] = [
 		},
 		routing: {
 			output: {
-				postReceive: [
-					{
-						type: 'set',
-						enabled: '={{$value}}',
-						properties: {
-							value: '={{ { "data": $response.body.choices } }}',
-						},
-					},
-					{
-						type: 'rootProperty',
-						enabled: '={{$value}}',
-						properties: {
-							property: 'data',
-						},
-					},
-					async function (
-						this: { getNode(): { parameters: Record<string, unknown> } },
-						items: INodeExecutionData[],
-					): Promise<INodeExecutionData[]> {
-						if (this.getNode().parameters.simplifyOutput === false) {
-							return items;
-						}
-						return items.map((item) => ({
-							json: {
-								...item.json,
-								message: item.json.message,
-							},
-						}));
-					},
-				],
+				postReceive: [simplifyOutputPostReceive],
 			},
 		},
 		description:
@@ -177,7 +154,7 @@ const sharedOperations: INodeProperties[] = [
 				default: 0,
 				typeOptions: { maxValue: 2, minValue: -2, numberPrecision: 1 },
 				description:
-					"Penalizes new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim",
+					"Penalizes new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim. Standard API only — ignored for Coding Plan.",
 				type: 'number',
 				routing: {
 					send: {
@@ -210,12 +187,31 @@ const sharedOperations: INodeProperties[] = [
 				default: 0,
 				typeOptions: { maxValue: 2, minValue: -2, numberPrecision: 1 },
 				description:
-					"Penalizes new tokens based on whether they appear in the text so far, increasing the model's likelihood to talk about new topics",
+					"Penalizes new tokens based on whether they appear in the text so far, increasing the model's likelihood to talk about new topics. Standard API only — ignored for Coding Plan.",
 				type: 'number',
 				routing: {
 					send: {
 						type: 'body',
 						property: 'presence_penalty',
+					},
+				},
+			},
+			{
+				displayName: 'Response Format',
+				name: 'response_format',
+				type: 'options',
+				options: [
+					{ name: 'Text', value: 'text' },
+					{ name: 'JSON Object', value: 'json_object' },
+				],
+				default: 'text',
+				description:
+					'The format the model must output. Set to JSON Object to enable JSON mode. Standard API only — ignored for Coding Plan.',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'response_format',
+						value: '={{ { "type": $value } }}',
 					},
 				},
 			},

@@ -5,7 +5,7 @@ export class Minimax implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'MiniMax',
 		name: 'minimax',
-		icon: 'fa:robot',
+		icon: { light: 'file:minimax.svg', dark: 'file:minimax-dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
