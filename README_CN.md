@@ -4,7 +4,7 @@
 
 这是一个 [n8n](https://n8n.io/) 社区节点，让你可以在 n8n 工作流中使用 [MiniMax AI](https://www.minimax.io/)。
 
-MiniMax 提供强大的大语言模型，包括 MiniMax-M2.5、M2.1、M2 和 M2-her，适用于对话补全、推理、代码生成和角色扮演等场景。
+MiniMax 提供强大的大语言模型，包括 MiniMax-M2.7、M2.5、M2.1、M2 和 M2-her，适用于对话补全、推理、代码生成和角色扮演等场景。
 
 [n8n](https://n8n.io/) 是一个 [公平代码许可](https://docs.n8n.io/reference/license/) 的工作流自动化平台。
 
@@ -49,6 +49,8 @@ MiniMax 提供强大的大语言模型，包括 MiniMax-M2.5、M2.1、M2 和 M2-
 
 | 模型 | 说明 |
 |------|------|
+| MiniMax-M2.7 | 最新旗舰，顶级性能 |
+| MiniMax-M2.7 Highspeed | 同等 M2.7 性能，更快输出 |
 | MiniMax-M2.5 | 旗舰性能，输出速度约 60 tokens/秒 |
 | MiniMax-M2.5 Highspeed | 同等 M2.5 性能，输出速度约 100 tokens/秒 |
 | MiniMax-M2.1 | 增强的编程能力 |

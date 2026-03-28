@@ -40,6 +40,8 @@ export class MinimaxChatModel implements INodeType {
 				name: 'model',
 				type: 'options',
 				options: [
+					{ name: 'MiniMax-M2.7', value: 'MiniMax-M2.7' },
+					{ name: 'MiniMax-M2.7 Highspeed', value: 'MiniMax-M2.7-highspeed' },
 					{ name: 'MiniMax-M2.5', value: 'MiniMax-M2.5' },
 					{ name: 'MiniMax-M2.5 Highspeed', value: 'MiniMax-M2.5-highspeed' },
 					{ name: 'MiniMax-M2.1', value: 'MiniMax-M2.1' },

@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-minimax",
 	"version": "0.6.0",
-	"description": "n8n community node for MiniMax AI — chat completions powered by MiniMax-M2.5, M2.1 and M2 models",
+	"description": "n8n community node for MiniMax AI — chat completions powered by MiniMax-M2.7, M2.5, M2.1 and M2 models",
 	"keywords": [
 		"minimax",
 		"n8n-community-node-package",

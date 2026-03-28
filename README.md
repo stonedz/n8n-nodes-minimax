@@ -4,7 +4,7 @@
 
 This is an [n8n](https://n8n.io/) community node that lets you use [MiniMax AI](https://www.minimax.io/) in your n8n workflows.
 
-MiniMax provides powerful large language models including MiniMax-M2.5, M2.1, M2 and M2-her for chat completion, reasoning, code generation and roleplay scenarios.
+MiniMax provides powerful large language models including MiniMax-M2.7, M2.5, M2.1, M2 and M2-her for chat completion, reasoning, code generation and roleplay scenarios.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
 
@@ -49,6 +49,8 @@ This package provides **two nodes**:
 
 | Model | Description |
 |-------|-------------|
+| MiniMax-M2.7 | Latest flagship, peak performance |
+| MiniMax-M2.7 Highspeed | Same M2.7 performance, faster output |
 | MiniMax-M2.5 | Peak performance, ~60 tokens/sec |
 | MiniMax-M2.5 Highspeed | Same M2.5 performance, ~100 tokens/sec |
 | MiniMax-M2.1 | Enhanced programming capabilities |
